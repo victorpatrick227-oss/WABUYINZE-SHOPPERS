@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b35">
+  <title>WABUYINZA SHOPPERS | Wholesale & Groceries</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+  <div class="topline">YOUR EVERYDAY WHOLESALE PARTNER • QUALITY GOODS • GREAT VALUE</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">
+        <span class="brand-mark"> 
+          <img src="logo.png" alt="WABUYINZA SHOPPERS logo">
+        </span>
+        <span><strong>WABUYINZA SHOPPERS</strong><small>WHOLESALE & GROCERIES</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart <span class="cart-count"
+          id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Welcome to WABUYINZA SHOPPERS</div>
+          <h1>Stock up smart.<br><span style="color:var(--lime)">Save more.</span></h1>
+          <p>Your trusted stop for foodstuffs, household essentials and everyday groceries. Shop individual items or
+            enquire about wholesale quantities.</p>
+          <div class="hero-actions"><a class="primary" href="#shop">Explore products</a><a class="secondary"
+              href="#contact">Get in touch</a></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a basket of gloceries">
+          <img class="basket" src="online.jpg" alt="cart">
+          <div class="floating-note">Good value, every day<small>Food • Home • Essentials</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature"><span class="feature-icon">📦</span><span><strong>Wholesale quantities</strong><small>Ask us
+            about bulk orders</small></span></div>
+      <div class="feature"><span class="feature-icon">🛍️</span><span><strong>Everyday
+            essentials</strong><small>Groceries and home needs</small></span></div>
+      <div class="feature"><span class="feature-icon">🤝</span><span><strong>Friendly service</strong><small>Here to
+            help you shop</small></span></div>
+    </div>
+
+    <section id="shop">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="color:var(--green-2)">Browse our shelves</div>
+          <h2>Popular products</h2>
+        </div>       
+      </div>
+      <div class="tools">
+        <div class="search"><span>🔎</span><input id="searchInput" type="search"
+            placeholder="Search rice, sugar, soap..." oninput="renderProducts()"></div>
+        <select id="categorySelect" onchange="renderProducts()">
+          <option value="All">All categories</option>
+          <option value="Foodstuffs">Foodstuffs</option>
+          <option value="Cooking essentials">Cooking essentials</option>
+          <option value="Drinks">Drinks</option>
+          <option value="Household">Household</option>
+        </select>
+      </div>
+      <div class="products" id="productGrid"></div>
+
+      <div class="wholesale" id="wholesale">
+        <div>
+          <h2>Buying in bulk?</h2>
+          <p>Contact WABUYINZA SHOPPERS for wholesale quantities, stock enquiries and larger orders. We’ll help you put
+            together your shopping list.</p>
+        </div>
+        <a class="primary" href="#contact">Request a wholesale quote</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="color:var(--green-2)">We're ready to help</div>
+          <h2>Contact our shop</h2>
+        </div>
+        
+      </div>
+      <div class="contact">
+        <div class="contact-card">
+          <h3>WABUYINZA SHOPPERS</h3>
+          <div class="contact-line">📍 <span>Shop location: SEVEN STAR KITEBI. Ku Bitaala</span></div>
+          <div class="contact-line">📞 <span>Phone: +256 708 717840</span></div>
+          <div class="contact-line">🕒 <span>Opening hours: 07:00am to 12:00am</span></div>
+          <div class="contact-line">✉️ <span>Email: victorpatrick227@gmail.com</span></div>
+        </div>
+        <div class="contact-card">
+          <h3>Send an enquiry</h3>
+          <form class="contact-form" onsubmit="sendEnquiry(event)">
+            <input id="customerName" required placeholder="Your name">
+            <input id="customerContact" required placeholder="Your phone number or email">
+            <textarea id="customerMessage" required placeholder="What would you like to enquire about?"></textarea>
+            <button class="checkout" type="submit">Prepare enquiry</button>
+            
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> WABUYINZA SHOPPERS. All rights reserved.</footer>
+
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="cart-panel" aria-label="Shopping cart">
+      <div class="cart-head">
+        <h2>Your shopping cart</h2><button class="close" onclick="toggleCart(false)" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+        <div class="total-line"><span>Estimated total</span><span id="cartTotal">UGX 0</span></div><button
+          class="checkout" id="checkoutBtn" onclick="checkout()" disabled>Continue with order</button>
+        <div class="note">Prices and availability are subject to confirmation by the shop.</div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script2.js" defer></script>
+</body>
+
+</html>
